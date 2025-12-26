@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Student Learning Outcome Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="container">
+    <!-- HEADER -->
+    <header class="main-header">
+      <h1>🎓 Student Learning Outcome Tracker</h1>
+      <p>Track • Analyze • Improve Student Performance</p>
+    </header>
+
+    <!-- LOGIN SECTION -->
+    <section id="loginSection" class="login-box">
+
+      <!-- TEACHER LOGIN -->
+      <div class="card">
+        <h2>👩‍🏫 Teacher Login</h2>
+        <label>Username</label>
+        <input type="text" id="teacherUser" placeholder="Enter username" required />
+
+        <label>Password</label>
+        <input type="password" id="teacherPass" placeholder="Enter password" required />
+
+        <button onclick="teacherLogin()">Login as Teacher</button>
+        <p class="info">Default Credentials: <b>admin / admin123</b></p>
+      </div>
+
+      <!-- STUDENT LOGIN -->
+      <div class="card">
+        <h2>👨‍🎓 Student Login</h2>
+        <label>Student Name</label>
+        <input type="text" id="studentUser" placeholder="Enter your registered name" required />
+
+        <button onclick="studentLogin()">Login as Student</button>
+        <p class="info">View your academic performance</p>
+      </div>
+
+    </section>
+
+    <!-- TEACHER DASHBOARD -->
+    <section id="teacherDashboard" class="dashboard">
+      <h2>📊 Teacher Dashboard</h2>
+      <p class="subtitle">Add and analyze student assessment data</p>
+
+      <div class="form-row">
+        <input type="text" id="stuName" placeholder="Student Name" />
+        <input type="number" id="marks" placeholder="Marks (0 - 100)" min="0" max="100" />
+        <button onclick="addMarks()">Save Record</button>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Student Name</th>
+            <th>Marks</th>
+            <th>Performance</th>
+          </tr>
+        </thead>
+        <tbody id="teacherTable"></tbody>
+      </table>
+
+      <button class="logout" onclick="logout()">Logout</button>
+    </section>
+
+    <!-- STUDENT DASHBOARD -->
+    <section id="studentDashboard" class="dashboard">
+      <h2>📈 Student Dashboard</h2>
+      <p class="subtitle">Monitor your learning outcomes</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Marks</th>
+            <th>Outcome</th>
+          </tr>
+        </thead>
+        <tbody id="studentTable"></tbody>
+      </table>
+
+      <button class="logout" onclick="logout()">Logout</button>
+    </section>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
